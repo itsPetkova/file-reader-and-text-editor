@@ -17,6 +17,6 @@ public class Controller {
 
     @PostMapping
     public String replaceKeyWords(@RequestBody String text, @RequestBody String pairs) {
-        return service.replaceKeyWords();
+        return service.replaceKeyWords(text, pairs);
     }
 }
