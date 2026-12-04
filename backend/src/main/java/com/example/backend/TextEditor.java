@@ -42,12 +42,10 @@ public class TextEditor {
         return result.toString();
     }
 
-    public void parseWordPairs() {
+    public void parseWordPairs(String newPairs) {
         if (!pairs.isEmpty()) pairs.clear();
 
-        Resource resource = new ClassPathResource("static/Austauschliste.txt");
-
-        try (Scanner scanner = new Scanner(resource.getInputStream())) {
+        try (Scanner scanner = new Scanner(newPairs)) {
             while ((scanner.hasNextLine())) {
                 String line = scanner.nextLine().trim();
 
@@ -63,8 +61,6 @@ public class TextEditor {
 
                 pairs.put(pair[0].trim(), pair[1].trim());
             }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
         }
     }
 }

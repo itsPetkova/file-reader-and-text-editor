@@ -34,7 +34,7 @@ class TextEditorTests {
     @DisplayName("Make sure that pairs are created correctly out of the 'Austauschliste.txt' file")
     void pairs_created_correctly() {
         assertTrue(editor.getPairs().isEmpty());
-        editor.parseWordPairs();
+        editor.parseWordPairs(getPairs());
         assertEquals(providePairs(), editor.getPairs());
     }
 
@@ -61,7 +61,7 @@ class TextEditorTests {
     @MethodSource("provideTextData")
     @DisplayName("The text editor manages to replace a word out of the pair list correctly")
     void editor_replaces_word(String word, String expectedWord) {
-        editor.parseWordPairs();
+        editor.parseWordPairs(getPairs());
         assertEquals(expectedWord, editor.replaceKeyWords(word));
     }
 
@@ -89,21 +89,21 @@ class TextEditorTests {
     @Test
     @DisplayName("Text Editor replaces the word, even if another word is a substring of it")
     void editor_replaces_full_word() {
-        editor.parseWordPairs();
+        editor.parseWordPairs(getPairs());
         assertEquals("Die velos stehen bereit", editor.replaceKeyWords("Die automaten stehen bereit"));
     }
 
     @Test
     @DisplayName("Text Editor does not the word, if it is the a substring of another word")
     void editor_does_not_replace_substring() {
-        editor.parseWordPairs();
+        editor.parseWordPairs(getPairs());
         assertEquals("Banksy ist ein cooler Künstler", editor.replaceKeyWords("Banksy ist ein cooler Künstler"));
     }
 
     @Test
     @DisplayName("The text editor is case sensitive")
     void editor_is_case_sensitive() {
-        editor.parseWordPairs();
+        editor.parseWordPairs(getPairs());
         String sentence = "Die Automaten haben nicht funktioniert";
         assertEquals(sentence, editor.replaceKeyWords(sentence));
     }
@@ -111,7 +111,7 @@ class TextEditorTests {
     @Test
     @DisplayName("Text Editor correctly replaces words from a sample text")
     void editor_replaces_from_sample_text() throws IOException {
-        editor.parseWordPairs();
+        editor.parseWordPairs(getPairs());
         Resource sampleText = new ClassPathResource("Textbeispiel.txt");
         try (InputStream inputStream = sampleText.getInputStream()) {
             byte[] streamBytes = inputStream.readAllBytes();
@@ -125,6 +125,16 @@ class TextEditorTests {
             assertTrue(result.contains("ODER"));
             assertTrue(result.contains("Automaten"));
             assertTrue(result.contains("Banksprecher"));
+        }
+    }
+
+    private String getPairs() {
+        Resource resource = new ClassPathResource("Austauschliste.txt");
+        try (InputStream inputStream = resource.getInputStream()) {
+            byte[] streamBytes = inputStream.readAllBytes();
+            return new String(streamBytes, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            return "";
         }
     }
 }

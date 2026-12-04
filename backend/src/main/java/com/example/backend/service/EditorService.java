@@ -11,8 +11,8 @@ public class EditorService {
         this.editor = new TextEditor();
     }
 
-    public String replaceKeyWords(String text, String pairs) {
-        editor.parseWordPairs();
+    public String replaceKeyWords(String text, String newPairs) {
+        editor.parseWordPairs(newPairs);
         return editor.replaceKeyWords(text);
     }
 }
