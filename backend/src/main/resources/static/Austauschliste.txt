@@ -1,7 +1,0 @@
-Skimming; Skifahren
-Bank; Stuhl
-Banken; Stühle
-automat; velo
-automaten; velos
-und; ODER
-Gar als Musterknabe; Gar nicht glänzend

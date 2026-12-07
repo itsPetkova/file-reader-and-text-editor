@@ -1,22 +1,24 @@
 package com.example.backend.controller;
 
 import com.example.backend.service.EditorService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.example.backend.service.EditorServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api")
+@CrossOrigin(origins = "http://localhost:5173")
 public class Controller {
+    @Autowired
     private final EditorService service;
 
     public Controller() {
-        this.service = new EditorService();
+        this.service = new EditorServiceImpl();
     }
 
     @PostMapping
-    public String replaceKeyWords(@RequestBody String text, @RequestBody String pairs) {
+    public String replaceKeyWords(@RequestBody MultipartFile text, @RequestBody MultipartFile pairs) {
         return service.replaceKeyWords(text, pairs);
     }
 }

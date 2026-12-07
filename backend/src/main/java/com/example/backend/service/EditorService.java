@@ -1,18 +1,7 @@
 package com.example.backend.service;
 
-import com.example.backend.TextEditor;
-import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
-@Service
-public class EditorService {
-    private final TextEditor editor;
-
-    public EditorService() {
-        this.editor = new TextEditor();
-    }
-
-    public String replaceKeyWords(String text, String newPairs) {
-        editor.parseWordPairs(newPairs);
-        return editor.replaceKeyWords(text);
-    }
+public interface EditorService {
+    String replaceKeyWords(MultipartFile text, MultipartFile newPairs);
 }
