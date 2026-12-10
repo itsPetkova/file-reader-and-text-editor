@@ -10,15 +10,14 @@ import org.springframework.web.multipart.MultipartFile;
 @RequestMapping("/api")
 @CrossOrigin(origins = "http://localhost:5173")
 public class Controller {
-    @Autowired
     private final EditorService service;
 
-    public Controller() {
-        this.service = new EditorServiceImpl();
+    public Controller(EditorService service) {
+        this.service = service;
     }
 
     @PostMapping
-    public String replaceKeyWords(@RequestBody MultipartFile text, @RequestBody MultipartFile pairs) {
+    public String replaceKeyWords(@RequestParam MultipartFile text, @RequestParam MultipartFile pairs) {
         return service.replaceKeyWords(text, pairs);
     }
 }

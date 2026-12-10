@@ -1,6 +1,7 @@
 package com.example.backend;
 
 import lombok.Getter;
+import org.springframework.context.annotation.Bean;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 

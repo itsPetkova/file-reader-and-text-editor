@@ -2,6 +2,7 @@ package com.example.backend.service;
 
 import com.example.backend.TextEditor;
 import com.example.backend.exception.FileParsingException;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
